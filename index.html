@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8">
+<body>
+<input id="msg" placeholder="Сообщение">
+<button onclick="send()">Отправить</button>
+<div id="chat" style="border:1px solid #ccc;height:300px;overflow:auto"></div>
+<script>
+let ws=new WebSocket("ws://"+location.host+"/ws");
+ws.onmessage=e=>{chat.innerHTML+=e.data+"<br>";chat.scrollTop=chat.scrollHeight;}
+function send(){ws.send(msg.value);msg.value="";}
+</script>
+</body>
